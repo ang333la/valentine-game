@@ -1,0 +1,221 @@
+<!DOCTYPE html> 
+
+<html lang="en"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>A Valentine's Challenge</title> 
+
+    <link rel="stylesheet" href="style.css"> 
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"> 
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"> 
+
+</head> 
+
+<body> 
+
+    <video autoplay muted loop playsinline id="bg-video"> 
+
+        <source src="hearts.mp4" type="video/mp4"> 
+
+    </video> 
+
+    <div class="overlay"></div> 
+
+ 
+
+    <div id="game-container"> 
+
+        <section id="stage-1" class="stage active"> 
+
+            <h1 class="romantic-text">Welcome my love,<br>are you ready for a challenge?</h1> 
+
+            <button class="btn" onclick="nextStage(2)">Enter the Portal</button> 
+
+        </section> 
+
+ 
+
+        <section id="stage-2" class="stage"> 
+
+            <h2 class="romantic-text">The path is shrouded in darkness...</h2> 
+
+            <p>Find the switch to reveal the way.</p> 
+
+            <label class="switch"> 
+
+                <input type="checkbox" id="mode-toggle" onclick="checkToggle()"> 
+
+                <span class="slider"></span> 
+
+            </label> 
+
+            <p id="toggle-hint" class="hidden">The rabbit hole is glowing!</p> 
+
+            <button id="stage-2-btn" class="btn hidden" onclick="nextStage(3)">Step Forward</button> 
+
+        </section> 
+
+ 
+
+        <section id="stage-3" class="stage"> 
+
+            <h2 class="romantic-text">The First Riddle</h2> 
+
+            <p>"I am something you give, but also something you keep.<br>I can be broken, but never with hands. What am I?"</p> 
+
+            <input type="text" id="riddle-1" placeholder="Hint: I gave you mine..."> 
+
+            <button class="btn" onclick="checkRiddle('riddle-1', 'heart', 4)">Unlock</button> 
+
+        </section> 
+
+ 
+
+        <section id="stage-4" class="stage"> 
+
+            <h2 class="romantic-text">The Second Riddle</h2> 
+
+            <p>"I have a head but no brain. I can open doors for you,<br>but I cannot walk through them. What am I?"</p> 
+
+            <input type="text" id="riddle-2" placeholder="Answer..."> 
+
+            <button class="btn" onclick="checkRiddle('riddle-2', 'key', 5)">Unlock</button> 
+
+        </section> 
+
+ 
+
+        <section id="stage-5" class="stage"> 
+
+            <h2 class="romantic-text">How much do you love me?</h2> 
+
+            <p>Let's see... ;)</p> 
+
+            <div class="heart-counter"> 
+
+                <span class="pixel-heart" onclick="fillHearts(1)">❤</span> 
+
+                <span class="pixel-heart" onclick="fillHearts(2)">❤</span> 
+
+                <span class="pixel-heart" onclick="fillHearts(3)">❤</span> 
+
+                <span class="pixel-heart" onclick="fillHearts(4)">❤</span> 
+
+                <span class="pixel-heart" onclick="fillHearts(5)">❤</span> 
+
+            </div> 
+
+            <p id="heart-feedback" style="min-height: 1.5em; font-weight: bold;"></p> 
+
+            <button id="heart-next-btn" class="btn hidden" onclick="nextStage(6)">Prove it! Next</button> 
+
+        </section> 
+
+ 
+
+        <section id="stage-6" class="stage"> 
+
+    <div class="pixel-game-container"> 
+
+        <div class="battle-scene" id="battle-scene" style="background-image: url('battle-bg.png');"> 
+
+            <div id="char-dragon" class="game-char dragon-pos"></div> 
+
+            <div id="char-prince" class="game-char prince-pos"></div> 
+
+        </div> 
+
+         
+
+        <div class="dialogue-box"> 
+
+            <p id="dragon-text">"Halt! To rescue the princess, you must answer 3 questions!"</p> 
+
+            <p id="dragon-question">Question 1: How long have we been together in full months?</p> 
+
+            <div id="dragon-input-area" class="input-group"> 
+
+                <input type="text" id="dragon-answer" placeholder="..."> 
+
+                <button class="btn" onclick="handleDragonTrial()">Answer</button> 
+
+            </div> 
+
+        </div> 
+
+    </div> 
+
+</section> 
+
+ 
+
+        <section id="stage-7" class="stage"> 
+
+            <h2 class="romantic-text">Our Wonderland</h2> 
+
+            <div class="gallery"> 
+
+                <div class="img-card" onclick="toggleImg(this)"><img src="pic1.jpg"><p class="caption">The moment I knew you were special.</p></div> 
+
+                <div class="img-card" onclick="toggleImg(this)"><img src="pic2.jpg"><p class="caption">I love every second spent with you.</p></div> 
+
+                <div class="img-card" onclick="toggleImg(this)"><img src="pic3.jpg"><p class="caption">Your smile is my favorite view.</p></div> 
+
+                <div class="img-card" onclick="toggleImg(this)"><img src="pic4.jpg"><p class="caption">To many more adventures together.</p></div> 
+
+                <div class="img-card" onclick="toggleImg(this)"><img src="pic5.jpg"><p class="caption">You are my whole world.</p></div> 
+
+            </div> 
+
+            <button class="btn" onclick="nextStage(8)" style="margin-top: 30px;">The Final Question</button> 
+
+        </section> 
+
+ 
+
+        <section id="stage-8" class="stage"> 
+
+            <h2 class="romantic-text">Since you made it this far...<br>would you like to be my valentine?</h2> 
+
+            <div class="button-group"> 
+
+                <button class="ans-btn" onclick="showLetter()">Yes</button> 
+
+                <button class="ans-btn" id="no-btn" onmouseover="moveNo()">No</button> 
+
+            </div> 
+
+        </section> 
+
+    </div> 
+
+ 
+
+    <div id="letter-overlay" class="hidden"> 
+
+        <div class="letter"> 
+
+            <h1 class="romantic-text">Yayyy!</h1> 
+
+            <p>I knew you would say yes! I love you!</p> 
+
+            <button class="btn" onclick="location.reload()">❤️ Close</button> 
+
+        </div> 
+
+    </div> 
+
+ 
+
+    <script src="script.js"></script> 
+
+</body> 
+
+</html> 

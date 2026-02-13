@@ -1,0 +1,417 @@
+/* --- BASE STYLES --- */ 
+
+body, html { 
+
+    margin: 0; padding: 0; 
+
+    height: 100%; overflow: hidden; 
+
+    font-family: 'Playfair Display', serif; 
+
+    background-color: #1a0005; color: #ffb3c1; 
+
+} 
+
+ 
+
+#bg-video { 
+
+    position: fixed; top: 0; left: 0; 
+
+    width: 100%; height: 100%; 
+
+    z-index: -1; filter: brightness(0.4); 
+
+    object-fit: cover; 
+
+} 
+
+ 
+
+.overlay { 
+
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+
+    background: radial-gradient(circle, transparent, #1a0005); 
+
+    z-index: 0; 
+
+} 
+
+ 
+
+#game-container { 
+
+    position: relative; z-index: 1; 
+
+    display: flex; justify-content: center; 
+
+    align-items: center; height: 100vh; 
+
+    text-align: center; padding: 20px; 
+
+} 
+
+ 
+
+/* --- STAGE NAVIGATION --- */ 
+
+.stage { display: none; animation: fadeIn 1s ease-in; } 
+
+.stage.active { display: block !important; } 
+
+.hidden { display: none !important; } 
+
+ 
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } 
+
+ 
+
+/* --- TEXT & BUTTONS --- */ 
+
+.romantic-text { 
+
+    font-family: 'Great Vibes', cursive; 
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+
+    color: #ff2d55; 
+
+    margin-bottom: 20px; 
+
+} 
+
+ 
+
+/* Restore: Button side-by-side with Input */ 
+
+.btn { 
+
+    background-color: #800020; color: white; 
+
+    padding: 15px 40px; border: none; border-radius: 50px; 
+
+    font-size: 1.2rem; cursor: pointer; transition: 0.3s; 
+
+    margin-left: 10px; /* Space between input box and button */ 
+
+} 
+
+ 
+
+.btn:hover { background-color: #ff2d55; } 
+
+ 
+
+.ans-btn { 
+
+    background-color: #ffb3c1; color: #800020; 
+
+    border: 2px solid #800020; padding: 10px 30px; 
+
+    font-weight: bold; font-size: 1.2rem; border-radius: 8px; 
+
+    cursor: pointer; margin: 10px; min-width: 100px; 
+
+} 
+
+ 
+
+input[type="text"] {  
+
+    padding: 12px; border-radius: 5px; border: none;  
+
+    width: 220px; font-size: 1rem;  
+
+} 
+
+ 
+
+/* --- TOGGLE SWITCH --- */ 
+
+.switch { position: relative; display: inline-block; width: 60px; height: 34px; } 
+
+.switch input { opacity: 0; width: 0; height: 0; } 
+
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #444; transition: .4s; border-radius: 34px; } 
+
+.slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; } 
+
+input:checked + .slider { background-color: #ff2d55; } 
+
+input:checked + .slider:before { transform: translateX(26px); } 
+
+ 
+
+/* --- HEART COUNTER --- */ 
+
+.heart-counter { font-size: 3.5rem; cursor: pointer; user-select: none; margin: 15px 0; } 
+
+.pixel-heart { color: #444; transition: 0.3s; display: inline-block; padding: 0 5px; } 
+
+.pixel-heart.filled { color: #ff2d55; text-shadow: 0 0 15px #ff2d55; } 
+
+ 
+
+/* --- DRAGON TRIAL PIXEL BOX --- */ 
+
+.pixel-game-container { 
+
+    max-width: 700px; 
+
+    margin: auto; 
+
+    background: #1a0005; 
+
+    border: 6px solid #800020; 
+
+    padding: 10px; 
+
+    font-family: 'Press Start 2P', cursive; 
+
+    color: white; 
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.5); 
+
+} 
+
+ 
+
+.battle-scene { 
+
+    width: 100%; 
+
+    height: 450px; 
+
+    background-size: cover; 
+
+    background-position: center; 
+
+    position: relative; 
+
+    overflow: hidden; 
+
+    border: 4px solid #000; 
+
+} 
+
+ 
+
+/* Character Boxes (These are the "hitboxes" we move) */ 
+
+.game-char { 
+
+    position: absolute; 
+
+    transition: all 2.5s ease-in-out; 
+
+    background-size: contain; 
+
+    background-repeat: no-repeat; 
+
+} 
+
+ 
+
+/* Starting Positions (Lined up with your image) */ 
+
+.prince-pos { 
+
+    left: 15%; 
+
+    bottom: 50px; 
+
+    width: 80px; 
+
+    height: 100px; 
+
+    background-image: url('prince-sprite.png'); /* If you have a separate sprite, otherwise leave blank */ 
+
+} 
+
+ 
+
+.dragon-pos { 
+
+    right: 15%; 
+
+    bottom: 50px; 
+
+    width: 180px; 
+
+    height: 180px; 
+
+} 
+
+ 
+
+/* SUCCESS ANIMATIONS */ 
+
+/* Dragon walks off the right side and disappears */ 
+
+.dragon-exit { 
+
+    transform: translateX(600px); 
+
+    opacity: 0; 
+
+} 
+
+ 
+
+/* Prince walks toward the castle tower */ 
+
+.prince-rescue { 
+
+    left: 70% !important; 
+
+    bottom: 250px !important; 
+
+    transform: scale(0.6); /* Shrinks slightly to look like he's further back */ 
+
+} 
+
+ 
+
+/* Dialogue Styles */ 
+
+.dialogue-box { 
+
+    background: #000; 
+
+    border: 3px solid #fff; 
+
+    padding: 15px; 
+
+    font-size: 0.75rem; 
+
+    line-height: 1.6; 
+
+    margin-top: 10px; 
+
+    text-align: left; 
+
+} 
+
+ 
+
+#dragon-question { 
+
+    color: #ff2d55; 
+
+    margin: 10px 0; 
+
+    border-top: 1px solid #333; 
+
+    padding-top: 10px; 
+
+} 
+
+ 
+
+/* Button & Input Layout */ 
+
+.input-group { 
+
+    display: flex; 
+
+    gap: 10px; 
+
+    margin-top: 10px; 
+
+} 
+
+ 
+
+.input-group input { 
+
+    flex-grow: 1; 
+
+    padding: 10px; 
+
+    font-family: 'Press Start 2P', cursive; 
+
+    font-size: 0.6rem; 
+
+} 
+
+ 
+
+/* --- GALLERY (Original Sizes) --- */ 
+
+/* --- GALLERY FIX (SQUARE PICS & HIDDEN PHRASES) --- */
+.gallery { 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+}
+
+.img-card { 
+    width: 200px;         /* Fixed width */
+    height: 200px;        /* Same height makes it square */
+    cursor: pointer; 
+    transition: all 0.5s ease; 
+    position: relative; 
+    overflow: hidden;      /* Keeps the image inside the square */
+    border: 3px solid #ff2d55;
+    border-radius: 10px;
+}
+
+.img-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover;    /* Forces image to fill the square without stretching */
+}
+
+.caption { 
+    position: absolute; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+    width: 90%;
+    color: white; 
+    font-weight: bold;
+    text-align: center;
+    opacity: 0;           /* HIDDEN BY DEFAULT */
+    transition: 0.3s;
+    z-index: 2;
+    text-shadow: 2px 2px 4px #000;
+    pointer-events: none; /* Allows click to pass through to the card */
+}
+
+/* When clicked (your JS adds this class) */
+.img-card.expanded { 
+    transform: scale(1.2); 
+    z-index: 10;
+}
+
+.img-card.expanded img {
+    filter: brightness(0.4); /* Darkens image so text is readable */
+}
+
+.img-card.expanded .caption { 
+    opacity: 1;           /* SHOWS PHRASE ON CLICK */
+}
+ 
+
+/* --- FINAL LETTER --- */ 
+
+#letter-overlay { 
+
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+
+    background: rgba(0,0,0,0.85); z-index: 100; 
+
+    display: flex; justify-content: center; align-items: center; 
+
+} 
+
+.letter {  
+
+    background: #fff0f3; padding: 40px; border-radius: 15px;  
+
+    border: 5px solid #ff2d55; color: #800020; text-align: center;  
+
+} 
